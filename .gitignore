@@ -1,0 +1,40 @@
+# Byte-compiled / cache files
+__pycache__/
+*.py[cod]
+*.pyo
+
+# SQLite database
+inventory.db
+
+# Environment variables / secrets
+.env
+
+# macOS system files
+.DS_Store
+
+# VSCode settings
+.vscode/
+
+# Python virtual environment
+.venv/
+env/
+
+# ollama model cache (if any)
+.ollama/
+
+# Logs
+*.log
+
+# Static build artifacts
+/static/*.tmp
+/static/*.log
+
+# Test output
+*.coverage
+htmlcov/
+.coverage.*
+.cache/
+.noseids
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/

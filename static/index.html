@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>AJ Leather Shoes – Inventory Bot</title>
+<style>
+body { font-family: system-ui; background:#f5f5f5; padding:30px; }
+.box { max-width:800px; margin:auto; background:#fff; padding:20px; border-radius:12px; }
+#chat { height:420px; overflow:auto; border:1px solid #ddd; padding:10px; border-radius:10px; }
+.msg { margin:8px 0; }
+.you { font-weight:bold; }
+.bot { font-weight:bold; color:#333; }
+pre { background:#eee; padding:10px; border-radius:8px; }
+form { display:flex; gap:10px; margin-top:12px; }
+input { flex:1; padding:12px; border-radius:8px; border:1px solid #ccc; }
+button { padding:12px 18px; border-radius:8px; border:1px solid #ccc; background:#fff; }
+</style>
+</head>
+
+<body>
+<div class="box">
+<h2>AJ Leather Shoes – Offline Inventory Chatbot</h2>
+
+<div id="chat"></div>
+
+<form id="f">
+<input id="m" placeholder="add 10 AJ035 office size 9" />
+<button>Send</button>
+</form>
+</div>
+
+<script>
+const chat = document.getElementById("chat");
+
+function line(who, text){
+  const d = document.createElement("div");
+  d.className="msg";
+  d.innerHTML = `<span class="${who}">${who}:</span> ${text}`;
+  chat.appendChild(d);
+  chat.scrollTop = chat.scrollHeight;
+}
+
+function results(obj){
+  const p=document.createElement("pre");
+  p.textContent=JSON.stringify(obj,null,2);
+  chat.appendChild(p);
+}
+
+document.getElementById("f").onsubmit = async e => {
+  e.preventDefault();
+  const m=document.getElementById("m");
+  const t=m.value.trim();
+  if(!t) return;
+  line("you",t);
+  m.value="";
+  const r=await fetch("/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:t})});
+  const d=await r.json();
+  line("bot",d.reply);
+  if(d.results) results(d.results);
+};
+</script>
+</body>
+</html>
